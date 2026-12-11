@@ -1,1 +1,31 @@
 @import "tailwindcss";
+
+.product-description > * + * {
+  margin-top: 0.75rem;
+}
+
+.product-description :is(ul, ol) {
+  padding-inline-start: 1.5rem;
+}
+
+.product-description ul {
+  list-style: disc;
+}
+
+.product-description ol {
+  list-style: decimal;
+}
+
+.product-description :is(h1, h2, h3, h4, h5, h6) {
+  font-weight: 600;
+}
+
+.product-description a {
+  color: var(--color-blue-700);
+  text-decoration: underline;
+  overflow-wrap: anywhere;
+}
+
+.product-description pre {
+  overflow-x: auto;
+}

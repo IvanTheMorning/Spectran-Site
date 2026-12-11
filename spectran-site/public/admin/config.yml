@@ -2,53 +2,83 @@ backend:
   name: git-gateway
   branch: main
 
-media_folder: "public/images"
-public_folder: "/images"
+local_backend: true
+locale: ru
+media_folder: spectran-site/public/images
+public_folder: /images
 
 collections:
-  - name: "products"
-    label: "Товары"
-    folder: "spectran-site/src/content/products"
+  - name: products
+    label: Товары
+    label_singular: Товар
+    folder: spectran-site/src/content/products
     create: true
-    slug: "{{name}}"
-    format: "json"
-    extension: "json"
-    identifier_field: "name"
+    slug: "{{slug}}"
+    format: json
+    extension: json
+    identifier_field: name
     fields:
-      - { label: "Название", name: "name", widget: "string" }
-      - { label: "Категория", name: "categoryId", widget: "relation", collection: "categories", search_fields: ["name"], value_field: "{{slug}}", display_fields: ["name"] }
-      - { label: "Подкатегория", name: "subcategoryId", widget: "relation", collection: "subcategories", search_fields: ["name"], value_field: "{{slug}}", display_fields: ["name"], required: false }
-      - { label: "Краткое описание", name: "shortDescription", widget: "text" }
-      - { label: "Полное описание", name: "fullDescription", widget: "markdown" }
-      - { label: "Изображения", name: "images", widget: "list", field: { label: "Image", name: "image", widget: "image" } }
-      - { label: "Лидер продаж", name: "isBestseller", widget: "boolean", required: false }
-              - name: "specifications"
-                label: "Характеристики"
-                widget: "list"
-                fields:
-                  - { label: "Название", name: "name", widget: "string" }
-                  - { label: "Значение", name: "value", widget: "string" }
+      - { label: Название, name: name, widget: string }
+      - label: Категория
+        name: categoryId
+        widget: relation
+        collection: categories
+        search_fields: [name]
+        value_field: "{{slug}}"
+        display_fields: [name]
+      - label: Подкатегория
+        name: subcategoryId
+        widget: relation
+        collection: subcategories
+        search_fields: [name]
+        value_field: "{{slug}}"
+        display_fields: [name, categoryId]
+        hint: Выберите подкатегорию, которая относится к выбранной категории.
+        required: false
+      - { label: Краткое описание, name: shortDescription, widget: text }
+      - { label: Полное описание, name: fullDescription, widget: markdown }
+      - label: Изображения
+        name: images
+        widget: list
+        required: false
+        field: { label: Изображение, name: image, widget: image }
+      - { label: Лидер продаж, name: isBestseller, widget: boolean, default: false, required: false }
+      - label: Характеристики
+        name: specifications
+        widget: list
+        required: false
+        fields:
+          - { label: Название, name: name, widget: string }
+          - { label: Значение, name: value, widget: string }
 
-  - name: "categories"
-    label: "Категории"
-    folder: "spectran-site/src/content/categories"
+  - name: categories
+    label: Категории
+    label_singular: Категория
+    folder: spectran-site/src/content/categories
     create: true
-    slug: "{{name}}"
-    format: "json"
-    extension: "json"
-    identifier_field: "name"
+    slug: "{{slug}}"
+    format: json
+    extension: json
+    identifier_field: name
     fields:
-      - { label: "Название", name: "name", widget: "string" }
-      - { label: "Описание", name: "description", widget: "string", required: false }
+      - { label: Название, name: name, widget: string }
+      - { label: Описание, name: description, widget: string, required: false }
 
-  - name: "subcategories"
-    label: "Подкатегории"
-    folder: "spectran-site/src/content/subcategories"
+  - name: subcategories
+    label: Подкатегории
+    label_singular: Подкатегория
+    folder: spectran-site/src/content/subcategories
     create: true
-    slug: "{{name}}"
-    format: "json"
-    extension: "json"
-    identifier_field: "name"
+    slug: "{{slug}}"
+    format: json
+    extension: json
+    identifier_field: name
     fields:
-      - { label: "Родительская категория", name: "categoryId", widget: "relation", collection: "categories", search_fields: ["name"], value_field: "{{slug}}", display_fields: ["name"] }
-      - { label: "Название", name: "name", widget: "string" }
+      - { label: Название, name: name, widget: string }
+      - label: Родительская категория
+        name: categoryId
+        widget: relation
+        collection: categories
+        search_fields: [name]
+        value_field: "{{slug}}"
+        display_fields: [name]

@@ -1,4 +1,4 @@
-import { Award, Users, History } from 'lucide-react';
+import { Users, History } from 'lucide-react';
 
 export function About() {
   return (
@@ -33,7 +33,7 @@ export function About() {
              {/* Placeholder for History Image */}
              <img 
                src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=800&q=80" 
-               alt="Лаборатория" 
+               alt="Лаборатория" loading="lazy" decoding="async"
                className="w-full h-full object-cover"
              />
           </div>
@@ -44,7 +44,7 @@ export function About() {
              {/* Placeholder for Team Image */}
              <img 
                src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=800&q=80" 
-               alt="Команда" 
+               alt="Команда" loading="lazy" decoding="async"
                className="w-full h-full object-cover"
              />
           </div>
@@ -70,30 +70,6 @@ export function About() {
               </li>
             </ul>
           </div>
-        </div>
-
-        {/* Certificates */}
-        <div>
-          <div className="flex items-center justify-center space-x-4 mb-8">
-            <div className="bg-blue-100 p-3 rounded-lg text-blue-600">
-              <Award className="h-6 w-6" />
-            </div>
-            <h2 className="text-2xl font-bold text-gray-900">Сертификаты и награды</h2>
-          </div>
-          
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
-            {[1, 2, 3, 4].map((item) => (
-              <div key={item} className="aspect-[3/4] bg-white border border-gray-200 rounded-xl shadow-sm hover:shadow-md transition-shadow flex items-center justify-center p-4">
-                <div className="text-center text-gray-400">
-                  <Award className="h-12 w-12 mx-auto mb-2 opacity-50" />
-                  <span className="text-sm">Сертификат {item}</span>
-                </div>
-              </div>
-            ))}
-          </div>
-          <p className="text-center text-gray-500 mt-4 text-sm">
-            Здесь будут размещены сканы реальных сертификатов соответствия и наград.
-          </p>
         </div>
 
       </div>

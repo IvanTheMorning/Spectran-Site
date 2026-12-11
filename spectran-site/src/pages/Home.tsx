@@ -1,29 +1,10 @@
-import { useEffect, useState } from 'react';
-import { ArrowRight, Cpu, ShieldCheck, Zap, Star } from 'lucide-react';
+import { ArrowRight, Cpu, ShieldCheck, Zap } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { api } from '../lib/api';
-import type { Product, Category, Subcategory } from '../types';
+import { ProductCard } from '../components/ProductCard';
+import { catalog } from '../lib/catalog';
 
 export function Home() {
-  const [products, setProducts] = useState<Product[]>([]);
-  const [categories, setCategories] = useState<Category[]>([]);
-  const [subcategories, setSubcategories] = useState<Subcategory[]>([]);
-
-  useEffect(() => {
-    const loadData = async () => {
-      const [p, c, s] = await Promise.all([
-        api.getProducts(),
-        api.getCategories(),
-        api.getSubcategories()
-      ]);
-      setProducts(p);
-      setCategories(c);
-      setSubcategories(s);
-    };
-    loadData();
-  }, []);
-
-  const bestsellers = products.filter(p => p.isBestseller);
+  const { bestsellers } = catalog;
 
   return (
     <div className="space-y-16 pb-16">
@@ -63,49 +44,7 @@ export function Home() {
             </Link>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {bestsellers.map(product => (
-              <div key={product.id} className="group bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden hover:shadow-md transition-all flex flex-col h-full">
-                <div className="aspect-video relative overflow-hidden bg-gray-100 shrink-0">
-                  {product.images[0] && (
-                    <img 
-                      src={product.images[0]} 
-                      alt={product.name}
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                    />
-                  )}
-                  <div className="absolute top-4 right-4 bg-yellow-400 text-yellow-900 text-xs font-bold px-3 py-1 rounded-full flex items-center shadow-sm">
-                    <Star className="h-3 w-3 mr-1 fill-yellow-900" />
-                    ХИТ
-                  </div>
-                </div>
-                <div className="p-6 flex flex-col flex-grow">
-                  <div className="mb-3 flex flex-wrap gap-2">
-                    <Link 
-                      to={`/catalog?category=${product.categoryId}`}
-                      className="text-xs font-medium text-blue-600 bg-blue-50 px-2 py-1 rounded-full hover:bg-blue-100 transition-colors relative z-10"
-                    >
-                      {categories.find(c => c.id === product.categoryId)?.name}
-                    </Link>
-                    {product.subcategoryId && (
-                       <Link 
-                         to={`/catalog?category=${product.categoryId}&subcategory=${product.subcategoryId}`}
-                         className="text-xs font-medium text-gray-600 bg-gray-100 px-2 py-1 rounded-full hover:bg-gray-200 transition-colors relative z-10"
-                       >
-                         {subcategories.find(s => s.id === product.subcategoryId)?.name}
-                       </Link>
-                    )}
-                  </div>
-                  <Link to={`/catalog/${product.id}`} className="block flex-grow">
-                    <h3 className="text-lg font-bold text-gray-900 mb-2 group-hover:text-blue-600 transition-colors">
-                      {product.name}
-                    </h3>
-                    <p className="text-gray-600 text-sm line-clamp-2">
-                      {product.shortDescription}
-                    </p>
-                  </Link>
-                </div>
-              </div>
-            ))}
+            {bestsellers.map(product => <ProductCard key={product.id} product={product} compact />)}
           </div>
         </section>
       )}

@@ -11,7 +11,6 @@ export interface Subcategory {
 }
 
 export interface ProductSpecification {
-  id: string;
   name: string;
   value: string;
 }
